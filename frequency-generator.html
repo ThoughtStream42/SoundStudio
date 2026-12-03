@@ -10,7 +10,8 @@
     background: #0f172a;
     color: #f8fafc;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: flex-start;
     align-items: center;
     min-height: 100vh;
     margin: 0;
@@ -19,12 +20,13 @@
   }
   .card {
     zoom: 0.75;
+    box-sizing: border-box;
     min-width: 0;
     background: #1e293b;
     padding: 1.75rem;
     border-radius: 16px;
     width: 100%;
-    max-width: 920px;
+    max-width: 1100px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.4);
   }
   h1 {
@@ -184,9 +186,19 @@
   .top-play.playing:hover {background:#f87171;}
   #fullscreenBtn {white-space:nowrap;flex-shrink:0;}
   html:fullscreen {overflow:auto;background:#0f172a;}
-  html:fullscreen body {align-items:flex-start;}
+  html:fullscreen body {align-items:center;}
   html:fullscreen .card {zoom:1;max-width:none;box-sizing:border-box;width:100%;}
   #fullscreenStatus {font-size:.8rem;color:#fbbf24;}
+  body > .studio-nav {width:100%; flex-shrink:0;}
+  body > .card {flex-shrink:0;}
+  @media (max-width: 650px) {
+    body {padding:8px;}
+    .card {zoom:1; padding:12px;}
+    .app-header {flex-wrap:wrap;}
+    .grid-4 {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .grid-3 {grid-template-columns:repeat(3,minmax(0,1fr));}
+    canvas {height:clamp(200px,45vw,340px);}
+  }
 </style>
 </head>
 <body><style id="studio-nav-style">.studio-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:1100px;margin:0 auto 16px;padding:10px;font:600 12px system-ui;box-sizing:border-box}.studio-nav a{display:inline-block;text-decoration:none;color:#70f1d2;background:linear-gradient(145deg,#26333e,#111923);border:1px solid #465766;border-radius:7px;padding:9px 12px}.studio-nav a:hover,.studio-nav a:focus-visible{border-color:#70f1d2;box-shadow:0 0 10px #70f1d244}.studio-nav a[aria-current=page]{color:#e3eaf1;border-color:#70f1d2}</style><nav class="studio-nav" aria-label="Sound Studio navigation"><a href="index.html">← Sound Studio</a><a href="mini-keys.html">Mini Keys</a><a href="singing-bowl.html">Singing Bowl</a><a href="handpan.html">Handpan</a><a href="frequency-generator.html" aria-current="page">Frequency Lab</a></nav>
